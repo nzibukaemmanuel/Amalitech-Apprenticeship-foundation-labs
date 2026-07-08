@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>FieldTracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>FieldTracker</h1>
+    <p class="subtitle">Field Data Collection Progress Tracker</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add Enumerator <span class="tag">US-1</span></h2>
+      <form id="add-enumerator-form">
+        <input type="text" id="enum-name" placeholder="Enumerator name" required />
+        <input type="number" id="enum-target" placeholder="Target interviews" min="0" required />
+        <button type="submit">Add</button>
+      </form>
+      <p class="error" id="add-error"></p>
+    </section>
+
+    <section class="card">
+      <h2>Log Daily Progress <span class="tag">US-2</span></h2>
+      <form id="log-progress-form">
+        <select id="progress-enum" required></select>
+        <input type="date" id="progress-date" required />
+        <input type="number" id="progress-count" placeholder="Completed interviews" min="0" required />
+        <button type="submit">Log</button>
+      </form>
+      <p class="error" id="progress-error"></p>
+    </section>
+
+    <section class="card">
+      <h2>Summary Dashboard <span class="tag">US-3 &amp; US-4</span></h2>
+      <div class="summary" id="summary"></div>
+      <table id="dashboard-table">
+        <thead>
+          <tr><th>Enumerator</th><th>Target</th><th>Completed</th><th>%</th><th>Status</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>System Health <span class="tag">US-6</span></h2>
+      <div id="health"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
