@@ -36,6 +36,7 @@ async function refreshDashboard() {
         : '<span class="ok">On track</span>';
       return `<tr>
         <td>${e.name}</td>
+        <td>${e.supervisor || '—'}</td>
         <td>${e.target}</td>
         <td>${e.completed}</td>
         <td>${e.percentage}%</td>
@@ -57,6 +58,7 @@ document.getElementById('add-enumerator-form').addEventListener('submit', async 
   const name = document.getElementById('enum-name').value;
   const target = document.getElementById('enum-target').value;
   const dailyTarget = document.getElementById('enum-daily-target').value;
+  const supervisor = document.getElementById('enum-supervisor').value;
   const errorEl = document.getElementById('add-error');
   errorEl.textContent = '';
   try {
@@ -65,7 +67,8 @@ document.getElementById('add-enumerator-form').addEventListener('submit', async 
       body: JSON.stringify({
         name,
         target: Number(target),
-        dailyTarget: dailyTarget ? Number(dailyTarget) : 0
+        dailyTarget: dailyTarget ? Number(dailyTarget) : 0,
+        supervisor
       })
     });
     e.target.reset();

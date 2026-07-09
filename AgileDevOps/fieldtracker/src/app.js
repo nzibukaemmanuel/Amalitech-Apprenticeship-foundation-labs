@@ -19,11 +19,12 @@ app.get('/health', (req, res) => {
 // US-1: add enumerators to a project
 app.post('/api/enumerators', (req, res) => {
   try {
-    const { name, target, dailyTarget } = req.body;
+    const { name, target, dailyTarget, supervisor } = req.body;
     const enumerator = store.addEnumerator(
       name,
       Number(target),
-      dailyTarget === undefined || dailyTarget === '' ? 0 : Number(dailyTarget)
+      dailyTarget === undefined || dailyTarget === '' ? 0 : Number(dailyTarget),
+      supervisor || ''
     );
     console.log(`[INFO] Enumerator added: id=${enumerator.id} name=${enumerator.name}`);
     res.status(201).json(enumerator);

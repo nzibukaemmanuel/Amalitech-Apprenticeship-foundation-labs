@@ -13,7 +13,7 @@ function reset() {
 // US-1: add enumerators to a project
 // dailyTarget is optional. If omitted (or 0), daily-target flagging is
 // simply skipped for that enumerator -- only the overall pace flag applies.
-function addEnumerator(name, target, dailyTarget = 0) {
+function addEnumerator(name, target, dailyTarget = 0, supervisor = '') {
   if (!name || typeof name !== 'string' || !name.trim()) {
     throw new Error('Enumerator name is required');
   }
@@ -28,6 +28,7 @@ function addEnumerator(name, target, dailyTarget = 0) {
     name: name.trim(),
     target,
     dailyTarget,
+    supervisor: supervisor ? supervisor.trim() : '',
     progress: [] // { date, count, metDailyTarget }
   };
   enumerators.push(enumerator);
@@ -93,6 +94,7 @@ function getDashboard() {
     return {
       id: e.id,
       name: e.name,
+      supervisor: e.supervisor || '',
       target: e.target,
       dailyTarget: e.dailyTarget,
       completed: totalCompleted(e),
@@ -142,6 +144,7 @@ function getProjectReport() {
       days.push({
         enumeratorId: e.id,
         enumeratorName: e.name,
+        supervisor: e.supervisor || '',
         date: p.date,
         count: p.count,
         dailyTarget: e.dailyTarget,
@@ -153,6 +156,7 @@ function getProjectReport() {
   const summary = enumerators.map((e) => ({
     enumeratorId: e.id,
     enumeratorName: e.name,
+    supervisor: e.supervisor || '',
     target: e.target,
     completed: totalCompleted(e),
     percentage: Math.round(completionPct(e) * 10) / 10,

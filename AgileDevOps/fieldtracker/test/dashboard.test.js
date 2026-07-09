@@ -4,6 +4,16 @@ beforeEach(() => {
   store.reset();
 });
 
+describe('Supervisor tracking', () => {
+  test('stores the supervisor name and shows it in the dashboard', () => {
+    const enumerator = store.addEnumerator('Alice', 100, 20, 'Mr. Smith');
+    const dash = store.getDashboard();
+
+    expect(enumerator.supervisor).toBe('Mr. Smith');
+    expect(dash.enumerators[0].supervisor).toBe('Mr. Smith');
+  });
+});
+
 // US-3
 describe('US-3: Summary Dashboard', () => {
   test('total completed matches the sum of individual enumerator progress', () => {

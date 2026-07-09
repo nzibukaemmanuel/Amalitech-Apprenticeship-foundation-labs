@@ -14,9 +14,10 @@
 
   <main>
     <section class="card">
-      <h2>Add Enumerator <span class="tag">US-1</span></h2>
+      <h2>Add Enumerator </h2>
       <form id="add-enumerator-form">
         <input type="text" id="enum-name" placeholder="Enumerator name" required />
+        <input type="text" id="enum-supervisor" placeholder="Supervisor name" />
         <input type="number" id="enum-target" placeholder="Project target" min="0" required />
         <input type="number" id="enum-daily-target" placeholder="Daily target (optional)" min="0" />
         <button type="submit">Add</button>
@@ -25,7 +26,7 @@
     </section>
 
     <section class="card">
-      <h2>Log Daily Progress <span class="tag">US-2</span></h2>
+      <h2>Log Daily Progress </h2>
       <form id="log-progress-form">
         <select id="progress-enum" required></select>
         <input type="date" id="progress-date" required />
@@ -36,12 +37,12 @@
     </section>
 
     <section class="card">
-      <h2>Summary Dashboard <span class="tag">US-3 &amp; US-4</span></h2>
+      <h2>Summary Dashboard </h2>
       <div class="summary" id="summary"></div>
       <table id="dashboard-table">
         <thead>
           <tr>
-            <th>Enumerator</th><th>Target</th><th>Completed</th><th>%</th>
+            <th>Enumerator</th><th>Supervisor</th><th>Target</th><th>Completed</th><th>%</th>
             <th>Days Behind Daily Target</th><th>Status</th>
           </tr>
         </thead>
@@ -50,15 +51,15 @@
     </section>
 
     <section class="card">
-      <h2>Project Report <span class="tag">US-5</span></h2>
-      <p class="hint">Every logged day, per enumerator, plus a final summary — for end-of-project review.</p>
+      <h2>Project Report</h2>
+      <p class="hint">Every logged day, per enumerator, plus a final summary for end-of-project review.</p>
       <a id="export-link" href="/api/report/export">
-        <button type="button">Export Report (CSV)</button>
+        <button type="button">Export Report</button>
       </a>
     </section>
 
     <section class="card">
-      <h2>System Health <span class="tag">US-6</span></h2>
+      <h2>System Health </h2>
       <div id="health"></div>
     </section>
   </main>
