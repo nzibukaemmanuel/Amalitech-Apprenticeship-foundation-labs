@@ -19,12 +19,13 @@ app.get('/health', (req, res) => {
 // US-1: add enumerators to a project
 app.post('/api/enumerators', (req, res) => {
   try {
-    const { name, target, dailyTarget, supervisor } = req.body;
+    const { name, target, dailyTarget, supervisor, phoneNumber } = req.body;
     const enumerator = store.addEnumerator(
       name,
       Number(target),
       dailyTarget === undefined || dailyTarget === '' ? 0 : Number(dailyTarget),
-      supervisor || ''
+      supervisor || '',
+      phoneNumber || ''
     );
     console.log(`[INFO] Enumerator added: id=${enumerator.id} name=${enumerator.name}`);
     res.status(201).json(enumerator);
@@ -75,22 +76,25 @@ app.get('/api/report/export', (req, res) => {
 
   const lines = [];
   lines.push('# Daily log');
-  lines.push(toCsvRow(['Enumerator', 'Date', 'Count', 'Daily Target', 'Met Daily Target']));
+  lines.push(
+    toCsvRow(['Enumerator', 'Phone', 'Date', 'Count', 'Daily Target', 'Met Daily Target'])
+  );
   days.forEach((d) => {
     lines.push(
-      toCsvRow([d.enumeratorName, d.date, d.count, d.dailyTarget || '', d.metDailyTarget])
+      toCsvRow([d.enumeratorName, d.phoneNumber || '', d.date, d.count, d.dailyTarget || '', d.metDailyTarget])
     );
   });
 
   lines.push('');
   lines.push('# Project summary');
   lines.push(
-    toCsvRow(['Enumerator', 'Target', 'Completed', 'Percentage', 'Days Logged', 'Days Behind Daily Target'])
+    toCsvRow(['Enumerator', 'Phone', 'Target', 'Completed', 'Percentage', 'Days Logged', 'Days Behind Daily Target'])
   );
   summary.forEach((s) => {
     lines.push(
       toCsvRow([
         s.enumeratorName,
+        s.phoneNumber || '',
         s.target,
         s.completed,
         `${s.percentage}%`,

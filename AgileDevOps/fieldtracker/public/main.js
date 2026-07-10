@@ -37,6 +37,7 @@ async function refreshDashboard() {
       return `<tr>
         <td>${e.name}</td>
         <td>${e.supervisor || '—'}</td>
+        <td>${e.phoneNumber || '—'}</td>
         <td>${e.target}</td>
         <td>${e.completed}</td>
         <td>${e.percentage}%</td>
@@ -59,6 +60,7 @@ document.getElementById('add-enumerator-form').addEventListener('submit', async 
   const target = document.getElementById('enum-target').value;
   const dailyTarget = document.getElementById('enum-daily-target').value;
   const supervisor = document.getElementById('enum-supervisor').value;
+  const phoneNumber = document.getElementById('enum-phone').value;
   const errorEl = document.getElementById('add-error');
   errorEl.textContent = '';
   try {
@@ -68,7 +70,8 @@ document.getElementById('add-enumerator-form').addEventListener('submit', async 
         name,
         target: Number(target),
         dailyTarget: dailyTarget ? Number(dailyTarget) : 0,
-        supervisor
+        supervisor,
+        phoneNumber
       })
     });
     e.target.reset();

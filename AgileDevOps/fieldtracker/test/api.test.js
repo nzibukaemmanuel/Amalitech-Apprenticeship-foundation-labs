@@ -35,6 +35,15 @@ describe('API integration', () => {
     expect(dashRes.body.totalCompleted).toBe(20);
   });
 
+  test('accepts an enumerator contact number and returns it in the response', async () => {
+    const res = await request(app)
+      .post('/api/enumerators')
+      .send({ name: 'Alice', target: 50, phoneNumber: '0241234567' });
+
+    expect(res.status).toBe(201);
+    expect(res.body.phoneNumber).toBe('0241234567');
+  });
+
   test('rejects invalid enumerator input with a clean 400 response', async () => {
     const res = await request(app).post('/api/enumerators').send({ name: '', target: 10 });
     expect(res.status).toBe(400);

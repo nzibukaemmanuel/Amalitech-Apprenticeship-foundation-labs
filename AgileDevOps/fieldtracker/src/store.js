@@ -13,7 +13,7 @@ function reset() {
 // US-1: add enumerators to a project
 // dailyTarget is optional. If omitted (or 0), daily-target flagging is
 // simply skipped for that enumerator -- only the overall pace flag applies.
-function addEnumerator(name, target, dailyTarget = 0, supervisor = '') {
+function addEnumerator(name, target, dailyTarget = 0, supervisor = '', phoneNumber = '') {
   if (!name || typeof name !== 'string' || !name.trim()) {
     throw new Error('Enumerator name is required');
   }
@@ -23,12 +23,16 @@ function addEnumerator(name, target, dailyTarget = 0, supervisor = '') {
   if (typeof dailyTarget !== 'number' || dailyTarget < 0) {
     throw new Error('Daily target must be a non-negative number');
   }
+  if (phoneNumber !== undefined && phoneNumber !== null && typeof phoneNumber !== 'string') {
+    throw new Error('Phone number must be a string');
+  }
   const enumerator = {
     id: nextId++,
     name: name.trim(),
     target,
     dailyTarget,
     supervisor: supervisor ? supervisor.trim() : '',
+    phoneNumber: phoneNumber ? phoneNumber.trim() : '',
     progress: [] // { date, count, metDailyTarget }
   };
   enumerators.push(enumerator);
@@ -95,6 +99,7 @@ function getDashboard() {
       id: e.id,
       name: e.name,
       supervisor: e.supervisor || '',
+      phoneNumber: e.phoneNumber || '',
       target: e.target,
       dailyTarget: e.dailyTarget,
       completed: totalCompleted(e),
@@ -145,6 +150,7 @@ function getProjectReport() {
         enumeratorId: e.id,
         enumeratorName: e.name,
         supervisor: e.supervisor || '',
+        phoneNumber: e.phoneNumber || '',
         date: p.date,
         count: p.count,
         dailyTarget: e.dailyTarget,
@@ -157,6 +163,7 @@ function getProjectReport() {
     enumeratorId: e.id,
     enumeratorName: e.name,
     supervisor: e.supervisor || '',
+    phoneNumber: e.phoneNumber || '',
     target: e.target,
     completed: totalCompleted(e),
     percentage: Math.round(completionPct(e) * 10) / 10,
