@@ -21,6 +21,7 @@
         <input type="tel" id="enum-phone" placeholder="Enumerator phone number" />
         <input type="number" id="enum-target" placeholder="Project target" min="0" required />
         <input type="number" id="enum-daily-target" placeholder="Daily target (optional)" min="0" />
+        <input type="number" id="enum-daily-stipend" placeholder="Daily stipend (optional)" min="0" step="0.01" />
         <button type="submit">Add</button>
       </form>
       <p class="error" id="add-error"></p>
@@ -43,7 +44,7 @@
       <table id="dashboard-table">
         <thead>
           <tr>
-            <th>Enumerator</th><th>Supervisor</th><th>Phone</th><th>Target</th><th>Completed</th><th>%</th>
+            <th>Enumerator</th><th>Supervisor</th><th>Phone</th><th>Target</th><th>Stipend</th><th>Completed</th><th>%</th>
             <th>Days Behind Daily Target</th><th>Status</th>
           </tr>
         </thead>

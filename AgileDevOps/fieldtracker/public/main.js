@@ -12,7 +12,7 @@ async function refreshEnumeratorSelect() {
   const list = await api('/api/enumerators');
   const select = document.getElementById('progress-enum');
   select.innerHTML = list
-    .map((e) => `<option value="${e.id}">${e.name} (target ${e.target})</option>`)
+    .map((e) => `<option value="${e.id}">${e.name} (target ${e.target}${e.dailyStipend ? `, stipend ${e.dailyStipend}` : ''})</option>`)
     .join('');
 }
 
@@ -39,6 +39,7 @@ async function refreshDashboard() {
         <td>${e.supervisor || '—'}</td>
         <td>${e.phoneNumber || '—'}</td>
         <td>${e.target}</td>
+        <td>${e.dailyStipend !== undefined ? e.dailyStipend : '—'}</td>
         <td>${e.completed}</td>
         <td>${e.percentage}%</td>
         <td>${daysBehind}</td>
@@ -59,6 +60,7 @@ document.getElementById('add-enumerator-form').addEventListener('submit', async 
   const name = document.getElementById('enum-name').value;
   const target = document.getElementById('enum-target').value;
   const dailyTarget = document.getElementById('enum-daily-target').value;
+  const dailyStipend = document.getElementById('enum-daily-stipend').value;
   const supervisor = document.getElementById('enum-supervisor').value;
   const phoneNumber = document.getElementById('enum-phone').value;
   const errorEl = document.getElementById('add-error');
@@ -70,6 +72,7 @@ document.getElementById('add-enumerator-form').addEventListener('submit', async 
         name,
         target: Number(target),
         dailyTarget: dailyTarget ? Number(dailyTarget) : 0,
+        dailyStipend: dailyStipend ? Number(dailyStipend) : 0,
         supervisor,
         phoneNumber
       })

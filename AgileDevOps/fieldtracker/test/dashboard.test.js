@@ -12,6 +12,14 @@ describe('Supervisor tracking', () => {
     expect(enumerator.supervisor).toBe('Mr. Smith');
     expect(dash.enumerators[0].supervisor).toBe('Mr. Smith');
   });
+
+  test('stores daily stipend and shows it in the dashboard', () => {
+    const enumerator = store.addEnumerator('Carol', 100, 20, 'Mr. Smith', '0241234567', 15.5);
+    const dash = store.getDashboard();
+
+    expect(enumerator.dailyStipend).toBe(15.5);
+    expect(dash.enumerators[0].dailyStipend).toBe(15.5);
+  });
 });
 
 // US-3

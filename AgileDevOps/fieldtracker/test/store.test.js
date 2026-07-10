@@ -51,6 +51,12 @@ describe('US-2: Log Daily Completions', () => {
     expect(e.progress[1].metDailyTarget).toBe(false);
   });
 
+  test('stores and validates daily stipend on enumerator creation', () => {
+    const e = store.addEnumerator('Dana', 50, 10, 'Ms. Lee', '0241234567', 20);
+    expect(e.dailyStipend).toBe(20);
+    expect(() => store.addEnumerator('Eve', 50, 0, '', '', -1)).toThrow('Daily stipend must be a non-negative number');
+  });
+
   test('leaves metDailyTarget as null when no daily target was set', () => {
     const e = store.addEnumerator('Bob', 50); // no daily target
     store.logProgress(e.id, '2026-07-01', 4);

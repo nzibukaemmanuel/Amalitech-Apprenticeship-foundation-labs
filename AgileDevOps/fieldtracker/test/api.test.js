@@ -6,7 +6,7 @@ beforeEach(() => {
   store.reset();
 });
 
-// US-6
+
 describe('US-6: Health-check Endpoint', () => {
   test('GET /health returns ok status and uptime', async () => {
     const res = await request(app).get('/health');
@@ -44,6 +44,15 @@ describe('API integration', () => {
     expect(res.body.phoneNumber).toBe('0241234567');
   });
 
+  test('accepts a daily stipend and preserves it on creation', async () => {
+    const res = await request(app)
+      .post('/api/enumerators')
+      .send({ name: 'Bob', target: 50, dailyStipend: 12.5 });
+
+    expect(res.status).toBe(201);
+    expect(res.body.dailyStipend).toBe(12.5);
+  });
+
   test('rejects invalid enumerator input with a clean 400 response', async () => {
     const res = await request(app).post('/api/enumerators').send({ name: '', target: 10 });
     expect(res.status).toBe(400);
@@ -51,7 +60,7 @@ describe('API integration', () => {
   });
 });
 
-// US-5
+
 describe('US-5: Export Report', () => {
   test('GET /api/report/export returns a downloadable CSV', async () => {
     const createRes = await request(app)
