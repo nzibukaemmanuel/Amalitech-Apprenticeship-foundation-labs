@@ -62,7 +62,7 @@ describe('API integration', () => {
 
 
 describe('US-5: Export Report', () => {
-  test('GET /api/report/export returns a downloadable CSV', async () => {
+  test('GET /api/report/export returns a downloadable PDF', async () => {
     const createRes = await request(app)
       .post('/api/enumerators')
       .send({ name: 'Alice', target: 50, dailyTarget: 10 });
@@ -71,9 +71,8 @@ describe('US-5: Export Report', () => {
 
     const res = await request(app).get('/api/report/export');
     expect(res.status).toBe(200);
-    expect(res.headers['content-type']).toMatch(/text\/csv/);
+    expect(res.headers['content-type']).toMatch(/application\/pdf/);
     expect(res.headers['content-disposition']).toMatch(/attachment/);
-    expect(res.text).toContain('Alice');
-    expect(res.text).toContain('# Project summary');
+    expect(Buffer.isBuffer(res.body)).toBe(true);
   });
 });

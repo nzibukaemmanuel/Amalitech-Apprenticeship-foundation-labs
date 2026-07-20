@@ -104,6 +104,14 @@ document.getElementById('log-progress-form').addEventListener('submit', async (e
   }
 });
 
+document.getElementById('export-report-btn').addEventListener('click', () => {
+  window.location.href = '/api/report/export';
+});
+
+document.getElementById('export-excel-btn').addEventListener('click', () => {
+  window.location.href = '/api/report/export-excel';
+});
+
 async function init() {
   await refreshEnumeratorSelect();
   await refreshDashboard();
